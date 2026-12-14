@@ -1,0 +1,15 @@
+fitur,GBT,Random Forest,LR_koefisien
+flag_drained,0.97996,0.37958,1.31484
+log_amount,0.01549,0.01016,1.58563
+hour_cos,0.00137,0.00116,0.13525
+flag_dest_zero,0.00135,0.05012,0.18399
+log_amount_to_balance,0.00068,0.19487,-2.30513
+log_newbalanceOrig,0.00049,0.01605,8.08433
+flag_orig_zero_after,0.00023,0.02499,8.68202
+log_oldbalanceDest,0.00019,0.00526,-1.80656
+type_is_CASH_OUT,0.00011,0.00182,0.22477
+slog_errorBalanceOrig,5e-05,0.21843,-1.67051
+hour_sin,3e-05,0.00117,0.34354
+log_newbalanceDest,3e-05,0.01103,0.00024
+log_oldbalanceOrg,0.0,0.06781,-5.86615
+slog_errorBalanceDest,0.0,0.01754,0.01847

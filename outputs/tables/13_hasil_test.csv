@@ -1,0 +1,6 @@
+model,parameter,threshold,auc_pr,auc_roc,precision,recall,f1,TP,FP,FN,TN,pct_nominal_tertangkap,waktu_latih_s
+Logistic Regression,regParam=0.0,0.9975,0.9971,0.9989,1.0,0.9936,0.9968,1246,0,8,414623,97.68,38.8
+Random Forest,"numTrees=100, maxDepth=12",0.96,0.9833,0.9981,1.0,0.9944,0.9972,1247,0,7,414623,99.68,104.5
+GBT,"maxIter=60, maxDepth=5",0.9816,0.9921,0.9991,1.0,0.9968,0.9984,1250,0,4,414623,99.89,162.5
+MLP (Deep Learning),"layers=[14, 64, 32, 16, 2]",1.0,0.7435,0.9977,0.9897,0.9968,0.9932,1250,13,4,414610,99.89,218.3
+Rule isFlaggedFraud,amount > 200.000 & TRANSFER (aturan sistem),,,,1.0,0.0024,0.0048,3,0,1251,414623,0.64,0.0

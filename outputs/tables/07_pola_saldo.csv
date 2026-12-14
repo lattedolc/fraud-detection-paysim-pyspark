@@ -1,0 +1,3 @@
+isFraud,n,pct_nominal_sama_dengan_saldo,pct_saldo_pengirim_habis,pct_saldo_penerima_nol,pct_saldo_pengirim_tidak_konsisten,pct_saldo_awal_pengirim_nol
+0,2762196,0.0,90.1,0.06,90.51,47.37
+1,8197,97.82,98.05,49.65,0.55,0.3

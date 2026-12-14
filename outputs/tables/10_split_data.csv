@@ -1,0 +1,4 @@
+bagian,jumlah_baris,jumlah_fraud,fraud_rate_persen
+train,1939432,5762,0.2971
+validation,415084,1181,0.2845
+test,415877,1254,0.3015

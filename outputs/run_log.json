@@ -1,0 +1,560 @@
+{
+  "dibuat": "2026-12-14T11:51:05",
+  "lingkungan": {
+    "lingkungan": "Lokal (Windows 11)",
+    "python": "3.12.3",
+    "pyspark": "3.5.3",
+    "spark": "3.5.3",
+    "java_major": 8,
+    "pandas": "3.0.3",
+    "cpu_cores": 12,
+    "ram_total_gb": 15.6,
+    "spark.master": "local[*]",
+    "default_parallelism": 12,
+    "driver_memory": "6g",
+    "shuffle_partitions": 24
+  },
+  "provenance": {
+    "dataset": "PaySim Synthetic Financial Dataset for Fraud Detection",
+    "sumber": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+    "file": "paysim.csv",
+    "ukuran_mb": 470.7,
+    "diakses": "2026-12-14T11:04:57",
+    "lisensi": "CC BY-SA 4.0"
+  },
+  "profil": {
+    "n_raw": 6362620,
+    "file_mb": 470.7,
+    "step_max": 743,
+    "n_fraud_raw": 8213,
+    "partisi": 12
+  },
+  "kualitas": {
+    "null_total": 0,
+    "duplikat": 0,
+    "amount_tidak_positif": 16,
+    "amount_tidak_positif_fraud": 16,
+    "saldo_negatif": 0,
+    "saldo_pengirim_tidak_konsisten": 5077691,
+    "saldo_penerima_tidak_konsisten": 4188647,
+    "n_clean": 6362604,
+    "dibuang": 16
+  },
+  "split": [
+    {
+      "bagian": "train",
+      "jumlah_baris": 1939432,
+      "jumlah_fraud": 5762,
+      "fraud_rate_persen": 0.2971
+    },
+    {
+      "bagian": "validation",
+      "jumlah_baris": 415084,
+      "jumlah_fraud": 1181,
+      "fraud_rate_persen": 0.2845
+    },
+    {
+      "bagian": "test",
+      "jumlah_baris": 415877,
+      "jumlah_fraud": 1254,
+      "fraud_rate_persen": 0.3015
+    }
+  ],
+  "fitur": [
+    "log_amount",
+    "log_oldbalanceOrg",
+    "log_newbalanceOrig",
+    "log_oldbalanceDest",
+    "log_newbalanceDest",
+    "slog_errorBalanceOrig",
+    "slog_errorBalanceDest",
+    "log_amount_to_balance",
+    "flag_drained",
+    "flag_orig_zero_after",
+    "flag_dest_zero",
+    "hour_sin",
+    "hour_cos",
+    "type_is_CASH_OUT"
+  ],
+  "bobot_kelas": {
+    "fraud": 168.295,
+    "normal": 0.50149
+  },
+  "threshold": {
+    "Logistic Regression": 0.9975250905710138,
+    "Random Forest": 0.96,
+    "GBT": 0.9816072954588858,
+    "MLP (Deep Learning)": 1.0
+  },
+  "hasil_test": [
+    {
+      "model": "Logistic Regression",
+      "parameter": "regParam=0.0",
+      "threshold": 0.9975,
+      "auc_pr": 0.9971,
+      "auc_roc": 0.9989,
+      "precision": 1.0,
+      "recall": 0.9936,
+      "f1": 0.9968,
+      "TP": 1246,
+      "FP": 0,
+      "FN": 8,
+      "TN": 414623,
+      "pct_nominal_tertangkap": 97.68,
+      "waktu_latih_s": 38.8
+    },
+    {
+      "model": "Random Forest",
+      "parameter": "numTrees=100, maxDepth=12",
+      "threshold": 0.96,
+      "auc_pr": 0.9833,
+      "auc_roc": 0.9981,
+      "precision": 1.0,
+      "recall": 0.9944,
+      "f1": 0.9972,
+      "TP": 1247,
+      "FP": 0,
+      "FN": 7,
+      "TN": 414623,
+      "pct_nominal_tertangkap": 99.68,
+      "waktu_latih_s": 104.5
+    },
+    {
+      "model": "GBT",
+      "parameter": "maxIter=60, maxDepth=5",
+      "threshold": 0.9816,
+      "auc_pr": 0.9921,
+      "auc_roc": 0.9991,
+      "precision": 1.0,
+      "recall": 0.9968,
+      "f1": 0.9984,
+      "TP": 1250,
+      "FP": 0,
+      "FN": 4,
+      "TN": 414623,
+      "pct_nominal_tertangkap": 99.89,
+      "waktu_latih_s": 162.5
+    },
+    {
+      "model": "MLP (Deep Learning)",
+      "parameter": "layers=[14, 64, 32, 16, 2]",
+      "threshold": 1.0,
+      "auc_pr": 0.7435,
+      "auc_roc": 0.9977,
+      "precision": 0.9897,
+      "recall": 0.9968,
+      "f1": 0.9932,
+      "TP": 1250,
+      "FP": 13,
+      "FN": 4,
+      "TN": 414610,
+      "pct_nominal_tertangkap": 99.89,
+      "waktu_latih_s": 218.3
+    },
+    {
+      "model": "Rule isFlaggedFraud",
+      "parameter": "amount > 200.000 & TRANSFER (aturan sistem)",
+      "threshold": null,
+      "auc_pr": null,
+      "auc_roc": null,
+      "precision": 1.0,
+      "recall": 0.0024,
+      "f1": 0.0048,
+      "TP": 3,
+      "FP": 0,
+      "FN": 1251,
+      "TN": 414623,
+      "pct_nominal_tertangkap": 0.64,
+      "waktu_latih_s": 0.0
+    }
+  ],
+  "model_terbaik": "GBT",
+  "val_auc_pr_terbaik": {
+    "Logistic Regression": 0.99119,
+    "Random Forest": 0.97681,
+    "GBT": 0.99327,
+    "MLP (Deep Learning)": 0.73471
+  },
+  "ablation": [
+    {
+      "skenario": "Hanya nominal + jam + tipe",
+      "jumlah_fitur": 4,
+      "auc_pr": 0.3353,
+      "auc_roc": 0.878,
+      "recall": 0.2927,
+      "precision": 0.6096
+    },
+    {
+      "skenario": "+ saldo mentah (tanpa fitur turunan)",
+      "jumlah_fitur": 8,
+      "auc_pr": 0.8522,
+      "auc_roc": 0.9946,
+      "recall": 0.7504,
+      "precision": 0.9154
+    },
+    {
+      "skenario": "Semua fitur kecuali error balance",
+      "jumlah_fitur": 12,
+      "auc_pr": 0.9968,
+      "auc_roc": 0.9989,
+      "recall": 0.9968,
+      "precision": 1.0
+    },
+    {
+      "skenario": "Semua fitur (model utama)",
+      "jumlah_fitur": 14,
+      "auc_pr": 0.9921,
+      "auc_roc": 0.9991,
+      "recall": 0.9968,
+      "precision": 1.0
+    }
+  ],
+  "skalabilitas": {
+    "partisi": [
+      {
+        "partisi": 1,
+        "waktu_median_s": 2.76
+      },
+      {
+        "partisi": 2,
+        "waktu_median_s": 2.25
+      },
+      {
+        "partisi": 4,
+        "waktu_median_s": 1.75
+      },
+      {
+        "partisi": 8,
+        "waktu_median_s": 1.56
+      },
+      {
+        "partisi": 12,
+        "waktu_median_s": 1.48
+      }
+    ],
+    "ukuran": [
+      {
+        "fraksi_data": 0.1,
+        "jumlah_baris": 194525,
+        "waktu_latih_lr_s": 14.1
+      },
+      {
+        "fraksi_data": 0.25,
+        "jumlah_baris": 484872,
+        "waktu_latih_lr_s": 15.75
+      },
+      {
+        "fraksi_data": 0.5,
+        "jumlah_baris": 970387,
+        "waktu_latih_lr_s": 17.39
+      },
+      {
+        "fraksi_data": 1.0,
+        "jumlah_baris": 1939432,
+        "waktu_latih_lr_s": 18.82
+      }
+    ]
+  },
+  "temuan": [
+    "Fraud hanya terjadi pada TRANSFER (4.097 kasus) dan CASH_OUT (4.100 kasus); PAYMENT, CASH_IN, dan DEBIT bebas fraud.",
+    "Fraud rate keseluruhan hanya 0.1291%, sehingga akurasi tidak berguna sebagai metrik (menebak 'normal' untuk semua transaksi sudah akurat 99.87%).",
+    "97.8% transaksi fraud menguras seluruh saldo pengirim (normal: 0.0%); nominal fraud maksimum 10,000,000 dan 287 fraud bernilai tepat 10 juta (batas per transaksi).",
+    "4.078 dari 4.097 fraud TRANSFER diikuti fraud CASH_OUT bernominal sama pada jam yang sama: pola kuras saldo, pindah ke akun penampung, lalu tarik tunai.",
+    "Fraud rate tertinggi pada jam 5, 4, 3 (hingga 22.30%), karena fraud berjalan konstan saat transaksi normal sepi.",
+    "Model terbaik (AUC-PR validation tertinggi) GBT: AUC-PR test 0.9921, precision 100.00%, recall 99.68%, menangkap 99.89% nominal fraud pada data uji.",
+    "Aturan lama isFlaggedFraud hanya mencapai recall 0.24% (menangkap 3 dari 1.254 fraud uji).",
+    "Fitur paling berpengaruh pada GBT: flag_drained, log_amount, hour_cos. Tanpa fitur saldo (hanya nominal, jam, tipe) AUC-PR GBT turun menjadi 0.335.",
+    "Spark: agregasi berat 1.9x lebih cepat dengan 12 partisi dibanding 1 partisi."
+  ],
+  "waktu_proses_s": {
+    "baca_csv_count": 6.21,
+    "pemeriksaan_kualitas": 20.73,
+    "cleaning_cache": 18.6,
+    "fit_preprocessing_pipeline": 9.94,
+    "transform_cache_split": 14.55,
+    "korelasi_spark": 8.11,
+    "evaluasi_test": 49.45,
+    "ablation_4_fitur": 161.89,
+    "ablation_8_fitur": 168.04,
+    "ablation_12_fitur": 153.41
+  },
+  "tuning": [
+    {
+      "model": "Logistic Regression",
+      "parameter": "regParam=0.0",
+      "val_auc_pr": 0.99119,
+      "waktu_latih_s": 38.8
+    },
+    {
+      "model": "Logistic Regression",
+      "parameter": "regParam=0.001",
+      "val_auc_pr": 0.99109,
+      "waktu_latih_s": 16.0
+    },
+    {
+      "model": "Logistic Regression",
+      "parameter": "regParam=0.01",
+      "val_auc_pr": 0.99076,
+      "waktu_latih_s": 14.6
+    },
+    {
+      "model": "Random Forest",
+      "parameter": "numTrees=100, maxDepth=8",
+      "val_auc_pr": 0.95543,
+      "waktu_latih_s": 74.8
+    },
+    {
+      "model": "Random Forest",
+      "parameter": "numTrees=100, maxDepth=12",
+      "val_auc_pr": 0.97681,
+      "waktu_latih_s": 104.5
+    },
+    {
+      "model": "GBT",
+      "parameter": "maxIter=60, maxDepth=5",
+      "val_auc_pr": 0.99327,
+      "waktu_latih_s": 162.5
+    },
+    {
+      "model": "GBT",
+      "parameter": "maxIter=60, maxDepth=7",
+      "val_auc_pr": 0.96483,
+      "waktu_latih_s": 241.7
+    },
+    {
+      "model": "MLP (Deep Learning)",
+      "parameter": "layers=[14, 32, 16, 2]",
+      "val_auc_pr": 0.72287,
+      "waktu_latih_s": 138.8
+    },
+    {
+      "model": "MLP (Deep Learning)",
+      "parameter": "layers=[14, 64, 32, 16, 2]",
+      "val_auc_pr": 0.73471,
+      "waktu_latih_s": 218.3
+    }
+  ],
+  "eda": {
+    "per_tipe": [
+      {
+        "type": "CASH_OUT",
+        "jumlah_transaksi": 2237484,
+        "jumlah_fraud": 4100,
+        "fraud_rate_persen": 0.1832,
+        "total_nominal_miliar": 394.41,
+        "nominal_fraud_miliar": 5.99
+      },
+      {
+        "type": "PAYMENT",
+        "jumlah_transaksi": 2151495,
+        "jumlah_fraud": 0,
+        "fraud_rate_persen": 0.0,
+        "total_nominal_miliar": 28.09,
+        "nominal_fraud_miliar": 0.0
+      },
+      {
+        "type": "CASH_IN",
+        "jumlah_transaksi": 1399284,
+        "jumlah_fraud": 0,
+        "fraud_rate_persen": 0.0,
+        "total_nominal_miliar": 236.37,
+        "nominal_fraud_miliar": 0.0
+      },
+      {
+        "type": "TRANSFER",
+        "jumlah_transaksi": 532909,
+        "jumlah_fraud": 4097,
+        "fraud_rate_persen": 0.7688,
+        "total_nominal_miliar": 485.29,
+        "nominal_fraud_miliar": 6.07
+      },
+      {
+        "type": "DEBIT",
+        "jumlah_transaksi": 41432,
+        "jumlah_fraud": 0,
+        "fraud_rate_persen": 0.0,
+        "total_nominal_miliar": 0.23,
+        "nominal_fraud_miliar": 0.0
+      }
+    ],
+    "statistik_nominal": [
+      {
+        "isFraud": 0,
+        "n": 2762196,
+        "rata_rata": 314115.0,
+        "median": 171017.0,
+        "p95": 941544.0,
+        "maksimum": 92445517.0,
+        "tepat_10_juta": 2920
+      },
+      {
+        "isFraud": 1,
+        "n": 8197,
+        "rata_rata": 1470833.0,
+        "median": 441893.0,
+        "p95": 8006429.0,
+        "maksimum": 10000000.0,
+        "tepat_10_juta": 287
+      }
+    ],
+    "pola_saldo": [
+      {
+        "isFraud": 0,
+        "n": 2762196,
+        "pct_nominal_sama_dengan_saldo": 0.0,
+        "pct_saldo_pengirim_habis": 90.1,
+        "pct_saldo_penerima_nol": 0.06,
+        "pct_saldo_pengirim_tidak_konsisten": 90.51,
+        "pct_saldo_awal_pengirim_nol": 47.37
+      },
+      {
+        "isFraud": 1,
+        "n": 8197,
+        "pct_nominal_sama_dengan_saldo": 97.82,
+        "pct_saldo_pengirim_habis": 98.05,
+        "pct_saldo_penerima_nol": 49.65,
+        "pct_saldo_pengirim_tidak_konsisten": 0.55,
+        "pct_saldo_awal_pengirim_nol": 0.3
+      }
+    ],
+    "modus_operandi": {
+      "fraud_transfer": 4097,
+      "transfer_diikuti_cashout_sama": 4078,
+      "akun_penerima_fraud": 8154,
+      "menerima_lebih_dari_1_fraud": 43,
+      "maks_transaksi_per_akun_pengirim": 3
+    },
+    "isflagged": [
+      {
+        "isFraud": 0,
+        "isFlaggedFraud": 0,
+        "n": 6354407
+      },
+      {
+        "isFraud": 1,
+        "isFlaggedFraud": 0,
+        "n": 8181
+      },
+      {
+        "isFraud": 1,
+        "isFlaggedFraud": 1,
+        "n": 16
+      }
+    ]
+  },
+  "analisis_kesalahan": [
+    {
+      "kategori": "FN fraud lolos",
+      "n": 4,
+      "median_nominal": 132843.0,
+      "pct_TRANSFER": 50.0,
+      "pct_saldo_dikuras": 0.0,
+      "pct_saldo_awal_0": 50.0,
+      "rata2_prob_fraud": 0.0224
+    },
+    {
+      "kategori": "TN normal",
+      "n": 414623,
+      "median_nominal": 170865.0,
+      "pct_TRANSFER": 19.1,
+      "pct_saldo_dikuras": 0.0,
+      "pct_saldo_awal_0": 47.3,
+      "rata2_prob_fraud": 0.0184
+    },
+    {
+      "kategori": "TP fraud tertangkap",
+      "n": 1250,
+      "median_nominal": 417104.0,
+      "pct_TRANSFER": 49.5,
+      "pct_saldo_dikuras": 97.9,
+      "pct_saldo_awal_0": 0.0,
+      "rata2_prob_fraud": 0.9816
+    }
+  ],
+  "feature_importance": [
+    {
+      "fitur": "flag_drained",
+      "GBT": 0.97996,
+      "Random Forest": 0.37958,
+      "LR_koefisien": 1.31484
+    },
+    {
+      "fitur": "log_amount",
+      "GBT": 0.01549,
+      "Random Forest": 0.01016,
+      "LR_koefisien": 1.58563
+    },
+    {
+      "fitur": "hour_cos",
+      "GBT": 0.00137,
+      "Random Forest": 0.00116,
+      "LR_koefisien": 0.13525
+    },
+    {
+      "fitur": "flag_dest_zero",
+      "GBT": 0.00135,
+      "Random Forest": 0.05012,
+      "LR_koefisien": 0.18399
+    },
+    {
+      "fitur": "log_amount_to_balance",
+      "GBT": 0.00068,
+      "Random Forest": 0.19487,
+      "LR_koefisien": -2.30513
+    },
+    {
+      "fitur": "log_newbalanceOrig",
+      "GBT": 0.00049,
+      "Random Forest": 0.01605,
+      "LR_koefisien": 8.08433
+    },
+    {
+      "fitur": "flag_orig_zero_after",
+      "GBT": 0.00023,
+      "Random Forest": 0.02499,
+      "LR_koefisien": 8.68202
+    },
+    {
+      "fitur": "log_oldbalanceDest",
+      "GBT": 0.00019,
+      "Random Forest": 0.00526,
+      "LR_koefisien": -1.80656
+    },
+    {
+      "fitur": "type_is_CASH_OUT",
+      "GBT": 0.00011,
+      "Random Forest": 0.00182,
+      "LR_koefisien": 0.22477
+    },
+    {
+      "fitur": "slog_errorBalanceOrig",
+      "GBT": 5e-05,
+      "Random Forest": 0.21843,
+      "LR_koefisien": -1.67051
+    },
+    {
+      "fitur": "hour_sin",
+      "GBT": 3e-05,
+      "Random Forest": 0.00117,
+      "LR_koefisien": 0.34354
+    },
+    {
+      "fitur": "log_newbalanceDest",
+      "GBT": 3e-05,
+      "Random Forest": 0.01103,
+      "LR_koefisien": 0.00024
+    },
+    {
+      "fitur": "log_oldbalanceOrg",
+      "GBT": 0.0,
+      "Random Forest": 0.06781,
+      "LR_koefisien": -5.86615
+    },
+    {
+      "fitur": "slog_errorBalanceDest",
+      "GBT": 0.0,
+      "Random Forest": 0.01754,
+      "LR_koefisien": 0.01847
+    }
+  ]
+}

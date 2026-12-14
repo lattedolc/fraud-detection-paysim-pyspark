@@ -1,0 +1,6 @@
+type,jumlah_transaksi,jumlah_fraud,fraud_rate_persen,total_nominal_miliar,nominal_fraud_miliar
+CASH_OUT,2237484,4100,0.1832,394.41,5.99
+PAYMENT,2151495,0,0.0,28.09,0.0
+CASH_IN,1399284,0,0.0,236.37,0.0
+TRANSFER,532909,4097,0.7688,485.29,6.07
+DEBIT,41432,0,0.0,0.23,0.0

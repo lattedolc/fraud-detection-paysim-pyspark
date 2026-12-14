@@ -1,0 +1,18 @@
+pemeriksaan,jumlah_baris,persen
+null pada kolom step,0,0.0
+null pada kolom type,0,0.0
+null pada kolom amount,0,0.0
+null pada kolom nameOrig,0,0.0
+null pada kolom oldbalanceOrg,0,0.0
+null pada kolom newbalanceOrig,0,0.0
+null pada kolom nameDest,0,0.0
+null pada kolom oldbalanceDest,0,0.0
+null pada kolom newbalanceDest,0,0.0
+null pada kolom isFraud,0,0.0
+null pada kolom isFlaggedFraud,0,0.0
+baris duplikat persis,0,0.0
+amount_tidak_positif,16,0.0003
+amount_tidak_positif_fraud,16,0.0003
+saldo_negatif,0,0.0
+saldo_pengirim_tidak_konsisten,5077691,79.805
+saldo_penerima_tidak_konsisten,4188647,65.8321

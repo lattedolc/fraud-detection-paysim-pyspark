@@ -1,0 +1,4 @@
+kategori,n,median_nominal,pct_TRANSFER,pct_saldo_dikuras,pct_saldo_awal_0,rata2_prob_fraud
+FN fraud lolos,4,132843.0,50.0,0.0,50.0,0.0224
+TN normal,414623,170865.0,19.1,0.0,47.3,0.0184
+TP fraud tertangkap,1250,417104.0,49.5,97.9,0.0,0.9816

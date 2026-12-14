@@ -1,0 +1,12 @@
+aspek,nilai
+Volume: jumlah baris,6.362.620
+Volume: jumlah kolom,11
+Volume: ukuran file CSV,470.7 MB
+Velocity: rentang waktu,step 1–743 (≈ 31.0 hari)
+Velocity: rata-rata transaksi per jam,8.563
+Variety: tipe kolom,"numerik (8), kategorikal (1), ID akun teks (2)"
+Akun pengirim unik (approx),6.237.763
+Akun penerima unik (approx),2.783.724
+Value: total nominal transaksi,1.144.392.944.759
+Jumlah transaksi fraud,8.213 (0.1291%)
+Partisi Spark saat dibaca,12

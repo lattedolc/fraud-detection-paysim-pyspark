@@ -1,0 +1,6 @@
+indikator,nilai
+Fraud TRANSFER,4097
+... diikuti fraud CASH_OUT bernominal sama pada step sama,4078
+Akun penerima yang menerima fraud,8154
+... menerima lebih dari 1 fraud,43
+Maks. transaksi per akun pengirim,3

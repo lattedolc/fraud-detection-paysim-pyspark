@@ -1,0 +1,16 @@
+# Dataset terlalu besar untuk GitHub (±470 MB); notebook mengunduhnya otomatis
+data/
+spark-warehouse/
+metastore_db/
+derby.log
+outputs/models/
+outputs_run.log
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+
+# Disimpan lokal saja, tidak di-upload
+tools/
+laporan/
+presentasi/
+naskah_video.md

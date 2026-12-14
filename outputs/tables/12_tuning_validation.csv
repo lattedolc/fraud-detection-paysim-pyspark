@@ -1,0 +1,10 @@
+model,parameter,val_auc_pr,waktu_latih_s
+Logistic Regression,regParam=0.0,0.99119,38.8
+Logistic Regression,regParam=0.001,0.99109,16.0
+Logistic Regression,regParam=0.01,0.99076,14.6
+Random Forest,"numTrees=100, maxDepth=8",0.95543,74.8
+Random Forest,"numTrees=100, maxDepth=12",0.97681,104.5
+GBT,"maxIter=60, maxDepth=5",0.99327,162.5
+GBT,"maxIter=60, maxDepth=7",0.96483,241.7
+MLP (Deep Learning),"layers=[14, 32, 16, 2]",0.72287,138.8
+MLP (Deep Learning),"layers=[14, 64, 32, 16, 2]",0.73471,218.3
